@@ -1,36 +1,38 @@
 # 2. Design
 
-**Mood:** fresh, tropical, clean. Think "cold coconut on a hot Bangkok afternoon".
+Done with the `design-taste-frontend` skill (pre-flight check run) and reviewed with `impeccable` rules.
 
-## Palette
-| Token | Hex | Use |
-|---|---|---|
-| `--leaf` | `#1f6f4a` | Navbar, headings, primary buttons |
-| `--leaf-dark` | `#134a31` | Hover, footer |
-| `--husk` | `#8a5a2b` | Accents, small labels |
-| `--cream` | `#fbf7ef` | Page background |
-| `--water` | `#e8f6f1` | Alternate section background |
-| `--ink` | `#1d2320` | Body text |
+**Design read:** consumer drink landing page for Thai students, fresh and tropical, light and dark mode, plain HTML/CSS.
+**Dials:** `DESIGN_VARIANCE 6`, `MOTION_INTENSITY 4`, `VISUAL_DENSITY 4`.
 
-Contrast: `--leaf` on `--cream` and white on `--leaf` both pass WCAG AA.
+## Tokens (CSS variables in `styles.css`)
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#f6f9f7` | `#0f1713` | Page (cool off-white, not cream) |
+| `--surface` | `#ffffff` | `#17221c` | Cards, form |
+| `--tint` | `#e7f2ec` | `#132019` | Alternate sections |
+| `--ink` | `#14201a` | `#e6efe9` | Text |
+| `--muted` | `#4e5c55` | `#a5b5ac` | Secondary text |
+| `--accent` | `#1f7a4d` | `#5cc48a` | The one accent: coconut green |
+| `--no` | `#a4442c` | `#ee8c70` | Cons icons, form errors only |
 
-## Type
-- Headings: **Prompt** (Google Fonts, supports Thai if we add Thai copy later)
-- Body: **Sarabun**
-- Fallback: system sans-serif
+Shapes: pill buttons and nav links, 18px cards, 10px inputs.
+Type: **Prompt** (headings) + **Sarabun** (body). Both support Thai.
 
-## Layout (single page, top to bottom)
-1. Sticky navbar: logo text left, 7 links right, hamburger under 760 px.
-2. `#product`: hero with SVG bottle illustration and tagline.
-3. `#details`: spec cards (size, kcal, sugar, potassium, ingredients, sourcing).
-4. `#pros`: green check list.
-5. `#cons`: honest list, muted color.
-6. `#review`: 3 team review cards with stars.
-7. `#buy`: retailer buttons that open real stores in a new tab.
-8. `#contact`: studio email and a simple mailto form.
-9. Footer: "Student project, not affiliated with Malee Group" disclaimer.
+## Layout: one layout family per section
+1. Thin notice bar: "Student project, not official".
+2. Sticky blurred navbar, 64px, one line on desktop, hamburger under 768px.
+3. `#product`: asymmetric split hero, real front photo. Max 4 text elements.
+4. `#details`: bento grid with the real nutrition-label photo and 4 stat tiles.
+5. `#pros`: 2-column icon list, no cards.
+6. `#cons`: narrow single column with dividers between rows.
+7. `#review`: one featured quote + two side quotes.
+8. `#buy`: 4 retailer tiles.
+9. `#contact`: split text + form with inline errors.
 
-## Interaction
-- `scroll-behavior: smooth` in CSS, plus `scroll-margin-top` so the sticky navbar doesn't cover headings.
-- Active nav link highlights as you scroll (IntersectionObserver).
-- `prefers-reduced-motion` turns smooth scrolling off.
+## Motion (each one has a reason)
+- Smooth scroll on nav clicks (the workshop requirement).
+- Active nav link follows scroll (shows where you are).
+- Fade-up reveal as sections enter (draws attention to new content).
+- Button press feedback.
+- All motion off under `prefers-reduced-motion`.

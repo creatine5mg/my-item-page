@@ -30,9 +30,21 @@ Sources:
 - Some sugar, even if natural; not a zero-calorie drink.
 - Cheaper than fresh coconuts in a city, but pricier than water.
 - Plastic bottle packaging.
-- Taste varies batch to batch, as with any natural coconut water.
+- 0.5% of the drink is added nutrients (potassium, L-carnitine, chromium), so it isn't only coconut water.
 
 ## Ground rules from research
 - Malee is a real brand, so the page says clearly it is a **student project, not official**.
-- No brand photos or logos: we draw our own SVG illustration.
+- Product photos come from Open Food Facts (CC BY-SA 3.0), credited on the page with a link to the product page. Our SVG illustration is only a fallback if a photo fails to load.
+  - Front: https://images.openfoodfacts.org/images/products/885/333/302/6924/front_en.26.400.jpg
+  - Nutrition label: https://images.openfoodfacts.org/images/products/885/333/302/6924/nutrition_en.28.400.jpg
+  - License: https://world.openfoodfacts.org/terms-of-use
 - Reviews are our own team's opinions, labelled as such. No invented customer reviews.
+
+## Derived numbers
+- ~60 kcal per bottle = 17 kcal x 3.5
+- ~9 g sugar per bottle = 2.57 g x 3.5
+
+## Not verified (`TODO: verify`)
+- Review quotes and scores: placeholders until our team does the taste test.
+- Contact email: placeholder `studio@example.com`.
+- Removed: "also sold at 7-Eleven, Big C, Tops" (no source found).

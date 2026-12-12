@@ -16,10 +16,21 @@ done
 grep -q "scroll-behavior: smooth" styles.css && ok "smooth scrolling on" || bad "smooth scrolling missing"
 grep -q "scroll-margin-top" styles.css && ok "scroll-margin-top set" || bad "headings hidden under navbar"
 grep -q "prefers-reduced-motion" styles.css && ok "reduced motion respected" || bad "no reduced-motion rule"
+grep -q "prefers-color-scheme: dark" styles.css && ok "dark mode tokens" || bad "no dark mode"
 grep -qi "not affiliated" index.html && ok "disclaimer present" || bad "disclaimer missing"
 n_ext=$(grep -o 'target="_blank"' index.html | wc -l)
 n_safe=$(grep -o 'target="_blank" rel="noopener"' index.html | wc -l)
 [ "$n_ext" -eq "$n_safe" ] && ok "external links use rel=noopener ($n_ext)" || bad "external link without noopener"
-grep -qE '<img[^>]+src="https?://' index.html && bad "hotlinked image" || ok "no hotlinked images"
-grep '<img' index.html | grep -vq 'alt=' && bad "img without alt" || ok "all images have alt"
+n_img=$(perl -0ne 'print scalar(() = /<img\b/g)' index.html)
+n_alt=$(perl -0ne 'print scalar(() = /<img\b[^>]*\balt="[^"]+"/g)' index.html)
+[ "$n_img" -eq "$n_alt" ] && ok "all images have alt ($n_img)" || bad "img without alt"
+
+n_remote=$(grep -oE '<img[^>]*src="https?://' index.html | wc -l)
+[ "$(grep -c 'data-fallback=' index.html)" -ge "$n_remote" ] && ok "remote images have a fallback ($n_remote)" || bad "remote image without fallback"
+grep -qi "CC BY-SA" index.html && ok "photo license credited" || bad "photo credit missing"
+grep -q $'—\|–' index.html && bad "em/en dash in page" || ok "no em dashes"
+
+todos=$(grep -rn "TODO: verify" index.html script.js styles.css | wc -l)
+echo "INFO  $todos open 'TODO: verify' item(s):"
+grep -rn "TODO: verify" index.html script.js styles.css | sed 's/^/        /'
 exit $fail

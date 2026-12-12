@@ -15,3 +15,6 @@
 | 11 | Publish to GitHub Pages | Live URL works, see `05-publish.md` |
 
 Prompts we used with the agent are kept short and point at `CLAUDE.md` and these docs, so the agent builds from the spec instead of guessing.
+
+## Rework 1 (new CLAUDE.md rules)
+Added the Design system section and "never invent data" rule to CLAUDE.md, then: swapped the illustration for real Open Food Facts photos, redesigned with design-taste-frontend (new palette, bento details, featured review, dark mode, reveal motion), removed unsourced claims, marked placeholders `TODO: verify`, moved tests to Playwright.
