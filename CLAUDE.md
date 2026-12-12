@@ -12,7 +12,7 @@ Next.js (App Router, `output: "export"`), Tailwind CSS v4, React Three Fiber + d
 - Build: `npm run build` → static site in `out/`. On GitHub Pages the workflow sets `BASE_PATH=/my-item-page`; use `asset()` from `lib/data.ts` for every file under `public/` so paths work with and without it.
 - Static checks: `bash tests/check.sh` (also lists open `TODO: verify` items; runs in CI before every deploy).
 - Browser test: `npm run build && node tests/browser-test.mjs` (Playwright; set `CHROME_PATH` if Playwright's Chromium isn't installed). Overwrites `tests/screenshots/`.
-- Textures: `python3 scripts/make-textures.py public/images/bottle-<name>.png <name>` turns a bottle photo into `public/textures/label-<name>.webp` + `profile-<name>.json` for the 3D bottle.
+- Textures: `python3 scripts/make-textures.py public/images/bottle-<name>-v2.png <name>` turns a bottle photo into `public/textures/label-<name>.webp` + `profile-<name>.json` for the 3D bottle.
 - Deploy: push to `main`; `.github/workflows/deploy.yml` builds and publishes to https://creatine5mg.github.io/my-item-page/
 
 ## Design system

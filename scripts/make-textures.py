@@ -1,7 +1,7 @@
 """Turn a flat bottle photo (transparent PNG) into a 3D-ready texture + radius profile.
 For each row we find the bottle's left/right edges, stretch that span to full width
 (an "unwrapped" label), and record the half-width as the lathe radius.
-Usage: python3 scripts/make-textures.py public/images/bottle-original.png original
+Usage: python3 scripts/make-textures.py public/images/bottle-original-v2.png original
 """
 import json, sys
 import numpy as np
