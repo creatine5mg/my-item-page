@@ -56,7 +56,7 @@ function TiltCard({ id, onSpin }: { id: VariantId; onSpin: (v: VariantId) => voi
     >
       <div className="relative w-28 md:w-36">
         <div className="absolute inset-x-0 bottom-2 h-1/2 rounded-full blur-2xl" style={{ background: `${v.accent}66` }} />
-        <img src={asset(v.image)} alt={`Malee Coco ${v.name} bottle`} className="relative w-full drop-shadow-xl" loading="lazy" />
+        <img src={asset(v.image)} alt={`Malee Coco ${v.name} bottle`} width={450} height={1600} className="relative h-auto w-full drop-shadow-xl" loading="lazy" />
       </div>
       <div className="flex flex-col">
         <h3 className="display text-4xl font-extrabold" style={{ color: v.accent }}>
