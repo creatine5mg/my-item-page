@@ -22,14 +22,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Static checks
+        run: bash tests/check.sh
+      - name: Build static export
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_TELEMETRY_DISABLED: 1
       - uses: actions/configure-pages@v6
-      - name: Collect site files
-        run: |
-          mkdir _site
-          cp index.html styles.css script.js _site/
-          cp -r assets _site/
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: _site
+          path: out
       - id: deployment
         uses: actions/deploy-pages@v5

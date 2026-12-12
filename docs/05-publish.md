@@ -1,9 +1,8 @@
 # 5. Publish
 
-1. Create a **public** GitHub repo, e.g. `malee-coco-page`.
-2. Push: `git remote add origin https://github.com/<user>/malee-coco-page.git && git push -u origin main`
-3. Repo **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)` → Save**.
-4. Wait about a minute. Live URL: `https://<user>.github.io/malee-coco-page/`
-5. Run the manual checklist in `04-test.md` on the live URL.
+- Repo: https://github.com/creatine5mg/my-item-page (public)
+- Live: https://creatine5mg.github.io/my-item-page/
 
-Hand-in: the repo URL and the live URL.
+How it deploys: `.github/workflows/deploy.yml` runs on every push to `main`: `npm ci`, `bash tests/check.sh`, then `npm run build` with `BASE_PATH=/my-item-page` (Next.js static export to `out/`), and publishes `out/` to GitHub Pages. One-time setup: repo **Settings → Pages → Source: GitHub Actions**.
+
+v1 (plain HTML) is in the git history at commit `20c5083`.

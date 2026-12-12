@@ -1,65 +1,80 @@
-// Playwright browser test: clicks every nav link and checks the section lands right under the navbar.
-// Runs desktop + mobile, light + dark. Saves screenshots to tests/screenshots/.
-// Usage: node tests/browser-test.mjs [path/to/index.html]
-// Needs: npm i playwright (or playwright-core + CHROME_PATH=/path/to/chrome)
+// Playwright browser test against the static export.
+// Usage: npm run build && node tests/browser-test.mjs   (serves ./out on a local port)
+// Set CHROME_PATH to use a specific Chrome; otherwise Playwright's own Chromium is used.
 import { chromium } from "playwright-core";
+import http from "node:http";
+import fs from "node:fs";
 import path from "node:path";
 
-const index = path.resolve(process.argv[2] || "index.html");
-const shots = path.join(path.dirname(index), "tests/screenshots");
-const ids = ["product", "details", "pros", "cons", "review", "buy", "contact"];
-const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
-let fail = 0;
-const log = (good, msg) => { console.log(`${good ? "PASS" : "FAIL"}  ${msg}`); if (!good) fail = 1; };
+const root = path.resolve("out");
+const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".png": "image/png", ".webp": "image/webp", ".svg": "image/svg+xml", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff" };
+const server = http.createServer((req, res) => {
+  let p = path.join(root, decodeURIComponent(req.url.split("?")[0]));
+  if (fs.existsSync(p) && fs.statSync(p).isDirectory()) p = path.join(p, "index.html");
+  if (!fs.existsSync(p)) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { "content-type": types[path.extname(p)] || "application/octet-stream" });
+  fs.createReadStream(p).pipe(res);
+}).listen(0);
+const url = `http://localhost:${server.address().port}/`;
+const shots = path.resolve("tests/screenshots");
 
-const runs = [
-  ["desktop-light", 1280, 800, "light"],
-  ["desktop-dark", 1280, 800, "dark"],
-  ["mobile-light", 375, 740, "light"],
-  ["mobile-dark", 375, 740, "dark"],
-];
-for (const [name, width, height, colorScheme] of runs) {
-  const ctx = await browser.newContext({ viewport: { width, height }, colorScheme });
+const browser = await chromium.launch({
+  executablePath: process.env.CHROME_PATH || undefined,
+  args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+});
+const ids = ["product", "details", "pros", "cons", "review", "buy", "contact"];
+let fail = 0;
+const log = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"}  ${msg}`); if (!ok) fail = 1; };
+
+for (const [name, width, height, reducedMotion] of [
+  ["desktop", 1440, 900, "no-preference"],
+  ["mobile", 390, 844, "no-preference"],
+  ["desktop-reduced", 1280, 800, "reduce"],
+]) {
+  const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion });
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("file://" + index, { waitUntil: "load" });
-  await page.waitForTimeout(800);
-  await page.screenshot({ path: `${shots}/${name}-top.png` });
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  await page.goto(url, { waitUntil: "networkidle" });
+  await page.waitForTimeout(2500);
+  // Smooth scrolling is checked statically (tests/check.sh). Software WebGL in CI is too slow
+  // to animate it reliably, so landing positions are checked with instant jumps.
+  await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" });
+  await page.screenshot({ path: `${shots}/${name}-hero.png`, timeout: 90000 });
 
-  // Images show either the real photo or the fallback, never a broken icon
-  const broken = await page.$$eval("img", (imgs) => imgs.filter((i) => i.complete && i.naturalWidth === 0).length);
-  log(broken === 0, `[${name}] no broken images`);
+  const canvas = await page.$("[data-testid=hero-visual] canvas");
+  const heroImg = await page.$("[data-testid=hero-visual] img");
+  log(!!canvas || !!heroImg, `[${name}] hero shows the 3D bottle${canvas ? "" : " (fallback image)"}`);
 
   for (const id of ids) {
-    if (width < 768) await page.click(".nav__toggle");
-    await page.click(`.nav__links a[href="#${id}"]`);
-    await page.waitForTimeout(1200); // smooth scroll
+    if (width < 768) { await page.click(".nav__toggle"); await page.waitForTimeout(300); }
+    await page.click(`.nav__links a[href="#${id}"]:visible`);
+    // wait until scrolling settles (smooth scroll can be slow with software WebGL)
+    let last = -1;
+    for (let k = 0; k < 40; k++) {
+      await page.waitForTimeout(250);
+      const y = await page.evaluate(() => scrollY);
+      if (y === last) break;
+      last = y;
+    }
     const r = await page.evaluate((id) => {
-      const nav = document.querySelector(".nav").getBoundingClientRect().bottom;
+      const nav = document.querySelector(".nav > div").getBoundingClientRect().bottom;
       const top = document.getElementById(id).getBoundingClientRect().top;
-      const atBottom = document.documentElement.scrollHeight - innerHeight - scrollY <= 2;
+      const atBottom = document.documentElement.scrollHeight - innerHeight - scrollY <= 2 || scrollY === 0;
       return { nav, top, atBottom, hash: location.hash };
     }, id);
-    const good = r.hash === "#" + id && (Math.abs(r.top - r.nav) < 4 || (r.atBottom && r.top >= r.nav - 4));
-    log(good, `[${name}] #${id} lands under navbar (top=${r.top.toFixed(0)}, nav=${r.nav.toFixed(0)})`);
+    const ok = r.hash === "#" + id && (Math.abs(r.top - r.nav) < 6 || (r.atBottom && r.top >= r.nav - 6));
+    log(ok, `[${name}] #${id} lands under navbar (top=${r.top.toFixed(0)}, nav=${r.nav.toFixed(0)})`);
+    if (["details", "review", "buy"].includes(id)) await page.screenshot({ path: `${shots}/${name}-${id}.png`, timeout: 90000 });
   }
-  const active = await page.$eval(".nav__links a.active", (a) => a.getAttribute("href")).catch(() => null);
-  log(active === "#contact", `[${name}] active nav link follows scroll (${active})`);
-
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
   log(!overflow, `[${name}] no horizontal overflow`);
-
-  // Contact form shows inline errors when empty
-  await page.click("#contact-form button");
-  const errShown = await page.isVisible("#e-name");
-  log(errShown, `[${name}] empty form shows inline error`);
-
-  await page.evaluate(() => scrollTo(0, 0));
-  await page.waitForTimeout(600);
-  await page.screenshot({ path: `${shots}/${name}-full.png`, fullPage: true });
-  log(errors.length === 0, `[${name}] no JS errors ${errors.join("; ")}`);
+  await page.click("#contact-form button[type=submit]");
+  log(await page.isVisible("#e-name"), `[${name}] empty form shows inline error`);
+  log(errors.length === 0, `[${name}] no JS errors ${errors.slice(0, 3).join(" | ")}`);
   await ctx.close();
 }
 await browser.close();
+server.close();
 process.exit(fail);

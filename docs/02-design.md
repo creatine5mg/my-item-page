@@ -1,38 +1,35 @@
-# 2. Design
+# 2. Design (v2: 3D experience)
 
-Done with the `design-taste-frontend` skill (pre-flight check run) and reviewed with `impeccable` rules.
+Brief from our studio: photoreal 3D bottle as the hero with smooth rotation, glass reflections and dynamic lighting; oversized bold type, textured backgrounds, scroll-driven storytelling, product showcases, ingredient highlights, characters, icons and micro-interactions. Built with Next.js, Tailwind CSS, React Three Fiber, GSAP ScrollTrigger and Framer Motion (`motion` package).
 
-**Design read:** consumer drink landing page for Thai students, fresh and tropical, light and dark mode, plain HTML/CSS.
-**Dials:** `DESIGN_VARIANCE 6`, `MOTION_INTENSITY 4`, `VISUAL_DENSITY 4`.
+Our interpretation: "steam and spice particles" don't fit a cold coconut drink, so the hero uses **cool mist** and drifting **palm-leaf and coconut-flake** particles instead.
 
-## Tokens (CSS variables in `styles.css`)
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | `#f6f9f7` | `#0f1713` | Page (cool off-white, not cream) |
-| `--surface` | `#ffffff` | `#17221c` | Cards, form |
-| `--tint` | `#e7f2ec` | `#132019` | Alternate sections |
-| `--ink` | `#14201a` | `#e6efe9` | Text |
-| `--muted` | `#4e5c55` | `#a5b5ac` | Secondary text |
-| `--accent` | `#1f7a4d` | `#5cc48a` | The one accent: coconut green |
-| `--no` | `#a4442c` | `#ee8c70` | Cons icons, form errors only |
+**Design read:** premium consumer drink landing page, Awwwards-style, for Thai students. **Dials:** variance 8, motion 7, density 3.
 
-Shapes: pill buttons and nav links, 18px cards, 10px inputs.
-Type: **Prompt** (headings) + **Sarabun** (body). Both support Thai.
+## Tokens (`app/globals.css`, Tailwind `@theme`)
+| Token | Hex | Use |
+|---|---|---|
+| `jungle` / `jungle-2` / `jungle-3` | `#0b2a21` / `#0f3529` / `#154536` | Page, bands, giant type |
+| `mint` | `#8fe3c8` | The accent (matches the bottle cap) |
+| `pink` | `#f4b6bd` | Liposos variant only |
+| `coconut` | `#f3f7ee` | Text |
+| `warn` | `#ffb199` | Cons and form errors |
 
-## Layout: one layout family per section
-1. Thin notice bar: "Student project, not official".
-2. Sticky blurred navbar, 64px, one line on desktop, hamburger under 768px.
-3. `#product`: asymmetric split hero, real front photo. Max 4 text elements.
-4. `#details`: bento grid with the real nutrition-label photo and 4 stat tiles.
-5. `#pros`: 2-column icon list, no cards.
-6. `#cons`: narrow single column with dividers between rows.
-7. `#review`: one featured quote + two side quotes.
-8. `#buy`: 4 retailer tiles.
-9. `#contact`: split text + form with inline errors.
+Type: Prompt 800 for oversized display, Sarabun for body (both self-hosted via `@fontsource`, both support Thai). Shapes: pill buttons, 28px cards. One dark theme for the whole page.
 
-## Motion (each one has a reason)
-- Smooth scroll on nav clicks (the workshop requirement).
-- Active nav link follows scroll (shows where you are).
-- Fade-up reveal as sections enter (draws attention to new content).
-- Button press feedback.
-- All motion off under `prefers-reduced-motion`.
+Textures: fixed film-grain overlay (SVG noise, `pointer-events:none`), woven palm-leaf pattern on alternate bands.
+
+## The 3D bottle
+`scripts/make-textures.py` reads each bottle photo, measures the silhouette row by row, and outputs (1) a lathe profile and (2) an "unwrapped" label texture. `components/BottleScene.tsx` spins that profile into a `LatheGeometry`, wraps the label around it, and adds a glossy clear shell, studio light panels (`Environment` + `Lightformer`, no HDR download), a pointer-following key light, contact shadow, mist and leaf particles. The scene only renders while the hero is on screen and falls back to the flat photo without WebGL.
+
+## Sections
+1. `#product`: full-bleed 3D scene, giant "COCO" behind it, headline, Original/Liposos switch.
+2. `#details`: GSAP pinned horizontal story (4 sourced facts), then the two-bottle showcase with tilt cards, count-up label numbers and certification chips.
+3. `#pros`: icon grid (Phosphor icons).
+4. `#cons`: list plus "Coco" thinking.
+5. `#review`: featured quote + two side quotes, Coco waving.
+6. `#buy`: retailer tiles with hover lift.
+7. `#contact`: form with inline errors, Coco waving.
+
+## Motion and why
+Hero letters rise in (first impression); bottle spins and tilts to the pointer (shows the product from all sides); story pins and pans (storytelling); numbers count up (draw the eye to label facts); tilt cards, hover lifts and press feedback (micro-interactions). Every animation turns off under `prefers-reduced-motion`.

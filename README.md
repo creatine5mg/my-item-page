@@ -1,21 +1,25 @@
-# Malee Coco: one-page product ad
+# Malee Coco: 3D product page
 
-A one-page site recommending Malee Coco 100% coconut water, built for the KMITL Agentic Software workshop.
+A one-page product ad for Malee Coco 100% coconut water, built for the KMITL Agentic Software workshop.
 
 > **Student project.** Not affiliated with or endorsed by Malee Group. We sell nothing; Buy links go to real stores.
 
-- **Live page:** _add GitHub Pages URL here_
+- **Live:** https://creatine5mg.github.io/my-item-page/
 - Sections: Product · Details · Pros · Cons · Review · Buy · Contact, with a sticky navbar that smooth-scrolls to each.
-- Stack: plain HTML, CSS, JS. No build step.
+- Stack: Next.js (static export), Tailwind CSS, React Three Fiber, GSAP ScrollTrigger, Framer Motion.
 
 ## How we built it (the workshop path)
-1. [Research](docs/01-research.md): product facts with sources, real retailers
-2. [Design](docs/02-design.md): palette, fonts, layout, interactions
+1. [Research](docs/01-research.md): label facts, sources, real retailers
+2. [Design](docs/02-design.md): tokens, 3D bottle approach, motion
 3. [CLAUDE.md](CLAUDE.md): rules for the coding agent
 4. [Plan](docs/03-plan.md): build steps with "done when" checks
-5. Build: `index.html`, `styles.css`, `script.js`, `assets/bottle.svg`
-6. [Test](docs/04-test.md): static checks, browser test, screenshots
-7. [Publish](docs/05-publish.md): GitHub Pages
+5. Build: `app/`, `components/`, `lib/data.ts`, `scripts/make-textures.py`
+6. [Test](docs/04-test.md): static checks, Playwright, screenshots
+7. [Publish](docs/05-publish.md): GitHub Actions to GitHub Pages
 
 ## Run locally
-Open `index.html` in a browser, or `python3 -m http.server` and visit http://localhost:8000.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # static site in out/
+```

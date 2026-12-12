@@ -1,5 +1,20 @@
 # 1. Research
 
+## Bottle labels (photos supplied by our studio, 2026-12-12)
+Per bottle, from the Thai nutrition panel and front claims:
+
+| | Original | Liposos |
+|---|---|---|
+| Energy | 60 kcal | 60 kcal |
+| Sugar | 12 g | 9 g |
+| Fat | 0 g | 0 g |
+| Sodium | 70 mg | 85 mg |
+| Front claim | 800 mg potassium per bottle | No added sugar |
+| Also printed | "Not a low energy food" | "Not a low energy food" |
+
+The Open Food Facts entry below (L-carnitine, chromium, 2.57 g sugar/100 ml = 9 g/bottle) matches the **Liposos** bottle, so its ingredient list is used for Liposos only. The Original's full ingredient list is `TODO: verify`.
+
+
 **Product:** Malee Coco 100% Coconut Water (Nam Hom coconut), 350 ml bottle, made by Malee Group (Thailand).
 
 ## Facts we could verify
@@ -34,7 +49,7 @@ Sources:
 
 ## Ground rules from research
 - Malee is a real brand, so the page says clearly it is a **student project, not official**.
-- Product photos come from Open Food Facts (CC BY-SA 3.0), credited on the page with a link to the product page. Our SVG illustration is only a fallback if a photo fails to load.
+- (v2) Product images are the two bottle photos our studio supplied, used only to identify the product, with a trademark note in the footer. (v1 used Open Food Facts photos (CC BY-SA 3.0), credited on the page with a link to the product page. Our SVG illustration is only a fallback.)
   - Front: https://images.openfoodfacts.org/images/products/885/333/302/6924/front_en.26.400.jpg
   - Nutrition label: https://images.openfoodfacts.org/images/products/885/333/302/6924/nutrition_en.28.400.jpg
   - License: https://world.openfoodfacts.org/terms-of-use

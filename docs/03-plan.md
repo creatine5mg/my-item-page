@@ -18,3 +18,14 @@ Prompts we used with the agent are kept short and point at `CLAUDE.md` and these
 
 ## Rework 1 (new CLAUDE.md rules)
 Added the Design system section and "never invent data" rule to CLAUDE.md, then: swapped the illustration for real Open Food Facts photos, redesigned with design-taste-frontend (new palette, bento details, featured review, dark mode, reveal motion), removed unsourced claims, marked placeholders `TODO: verify`, moved tests to Playwright.
+
+## Rework 2 (3D experience, Next.js)
+| # | Step | Done when |
+|---|---|---|
+| 1 | Next.js static export + Tailwind v4 + R3F + GSAP + motion | `npm run build` makes `out/` |
+| 2 | Read label facts from our two bottle photos into research | Table in `01-research.md` |
+| 3 | Make 3D-ready textures from the photos (`scripts/make-textures.py`) | Label wraps the lathe bottle |
+| 4 | Hero: 3D bottle, lighting, mist and leaf particles, variant switch | Spins and tilts, falls back without WebGL |
+| 5 | Scroll story, showcase, ingredient count-ups | Pins on desktop, stacks on mobile |
+| 6 | Pros, Cons, Review, Buy, Contact with icons, Coco mascot, micro-interactions | All 7 nav links land correctly |
+| 7 | Tests + GitHub Actions deploy | check.sh and Playwright pass, Pages deploys |
